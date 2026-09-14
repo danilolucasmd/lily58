@@ -33,6 +33,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SPLIT_WPM_ENABLE
 #define WPM_SAMPLE_SECONDS 1
 
+// Mouse keys: 1-unit base step so Ctrl-held precision mode can crawl a pixel at
+// a time; MAX_SPEED keeps the normal cruising speed at the previous 80/interval.
+#define MOUSEKEY_MOVE_DELTA 1
+#define MOUSEKEY_MAX_SPEED 80
+#define MOUSEKEY_TIME_TO_MAX 30
+
 // TAP setup
 #define TAPPING_TERM 200
 #define QUICK_TAP_TERM 0

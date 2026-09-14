@@ -122,6 +122,20 @@ bool caps_word_press_user(uint16_t keycode) {
     }
 }
 
+// Precision mouse: while the mouse layer is active, holding Ctrl caps the cursor
+// speed here instead of letting it accelerate up to MOUSEKEY_MAX_SPEED.
+#define MOUSEKEY_PRECISION_SPEED 12
+
+void housekeeping_task_user(void) {
+    static bool precision = false;
+    bool        wanted    = layer_state_is(_RAISE) && (get_mods() & MOD_MASK_CTRL);
+
+    if (wanted != precision) {
+        precision    = wanted;
+        mk_max_speed = wanted ? MOUSEKEY_PRECISION_SPEED : MOUSEKEY_MAX_SPEED;
+    }
+}
+
 // Rotate OLED display
 oled_rotation_t oled_init_user(oled_rotation_t rotation) {
 	if (!is_keyboard_master()) return OLED_ROTATION_180;
