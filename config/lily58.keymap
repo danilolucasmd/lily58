@@ -112,7 +112,8 @@
             compatible = "zmk,behavior-tap-dance";
             label = "TD_CAPS_ON_SECOND_TAP";
             #binding-cells = <0>;
-            tapping-term-ms = <200>;
+            // Measured from the first press to the second release (hold-tap forwards the press timestamp).
+            tapping-term-ms = <400>;
             bindings = <&none>, <&caps_word>;
         };
 
