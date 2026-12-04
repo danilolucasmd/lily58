@@ -50,9 +50,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     /* LAYER1 (Nav / Media / Symbols)
     * ,-----------------------------------------.                    ,-----------------------------------------.
-    * | TRNS | F1   | F2   | F3   | F4   | F5   |                    | TRNS |  [   |  ]   |  {   |  }   |  =   |
+    * | TRNS |      |      |      |      |      |                    | TRNS |  [   |  ]   |  {   |  }   |  =   |
     * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
-    * | TRNS |      |      |      |      |      |                    | TRNS | PgUp |      |      |  Up  |  +   |
+    * | TRNS |      |      |      |      |      |                    | TRNS | PgUp |      |      |      |  +   |
     * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
     * | TRNS |      |      | PgDn |      | Game |-------.    ,-------| Left | Down |  Up  |Right |      |      |
     * |------+------+------+------+------+------|       |    |       |------+------+------+------+------+------|
@@ -63,16 +63,16 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     *                   `----------------------------'           '--------------------'
     */
     [_LOWER] = LAYOUT(
-        KC_TRNS, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                     KC_TRNS, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, KC_EQL,
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_PGUP, KC_TRNS, KC_TRNS, KC_UP,   KC_PLUS,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, KC_EQL,
+        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_PGUP, KC_TRNS, KC_TRNS, KC_TRNS, KC_PLUS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_PGDN, KC_TRNS, TG(_GAME),                 KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_MPLY, KC_MUTE, KC_VOLD, KC_VOLU, KC_TRNS, KC_TRNS,
                                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
     ),
 
-    /* LAYER2 (Mouse)
+    /* LAYER2 (Mouse / F keys)
     * ,-----------------------------------------.                    ,-----------------------------------------.
-    * | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |                    | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |
+    * |  F1  |  F2  |  F3  |  F4  |  F5  |  F6  |                    |  F7  |  F8  |  F9  | F10  | F11  | F12  |
     * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
     * | TRNS | TRNS | TRNS | TRNS | TRNS | TRNS |                    | TRNS | WhUp |      |      |      |      |
     * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
@@ -85,7 +85,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     *                   `----------------------------'           '--------------------'
     */
     [_RAISE] = LAYOUT(
-        KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,                     KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, MS_WHLU, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, MS_WHLD, KC_TRNS, KC_TRNS,                   MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -101,6 +101,32 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                 KC_TRNS, KC_TRNS, KC_SPC,  KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
     )
 };
+
+// Mirror ZMK's hold-while-undecided: the modifier is live from the first instant, tap still sends Esc/Space.
+bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
+    uint8_t mod;
+    switch (keycode) {
+        case LCTL_T(KC_ESC):
+            mod = MOD_BIT(KC_LCTL);
+            break;
+        case LALT_T(KC_SPC):
+            mod = MOD_BIT(KC_LALT);
+            break;
+        default:
+            return true;
+    }
+    if (record->event.pressed) {
+        register_mods(mod);
+    } else {
+        unregister_mods(mod);
+    }
+    return true;
+}
+
+// Only Left Shift uses this: QMK times the Caps Word double tap from press to press.
+uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
+    return keycode == KC_LSFT ? 400 : TAPPING_TERM;
+}
 
 // Caps Word: control which keys continue it and which break it.
 // Unlike QMK's default, KC_MINS is NOT shifted here, so '-' and '_' type
