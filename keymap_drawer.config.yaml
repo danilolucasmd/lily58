@@ -1,0 +1,61 @@
+parse_config:
+  trans_legend: {t: "", type: trans}
+  zmk_keycode_map:
+    GRAVE: "`"
+    N1: "1"
+    N2: "2"
+    N3: "3"
+    N4: "4"
+    N5: "5"
+    N6: "6"
+    N7: "7"
+    N8: "8"
+    N9: "9"
+    N0: "0"
+    MINUS: "-"
+    BACKSLASH: "\\"
+    SEMI: ";"
+    SQT: "'"
+    LBKT: "["
+    RBKT: "]"
+    LEFT_BRACKET: "["
+    RIGHT_BRACKET: "]"
+    LEFT_BRACE: "{"
+    RIGHT_BRACE: "}"
+    EQUAL: "="
+    PLUS: "+"
+    COMMA: ","
+    DOT: "."
+    FSLH: "/"
+    LEFT_WIN: Super
+    RSHFT: Shift
+    LSHFT: Shift
+    TAB: Tab
+    RET: Enter
+    DELETE: Del
+    BACKSPACE: Bspc
+    SPACE: Space
+    ESCAPE: Esc
+    PAGE_UP: PgUp
+    PAGE_DOWN: PgDn
+    LEFT_ARROW: "←"
+    DOWN_ARROW: "↓"
+    UP_ARROW: "↑"
+    RIGHT_ARROW: "→"
+    C_PLAY_PAUSE: Play/Pause
+    K_MUTE: Mute
+    C_VOLUME_DOWN: Vol-
+    C_VOLUME_UP: Vol+
+    LCTRL: Ctrl
+    LEFT_ALT: Alt
+  raw_binding_map:
+    "&HT_LSHFT_CAPS LSHFT 0": {t: Shift, s: "2× CapsW"}
+    "&msc SCRL_UP": "Scroll ↑"
+    "&msc SCRL_DOWN": "Scroll ↓"
+    "&MM_MOVE_LEFT": "Mouse ←"
+    "&MM_MOVE_DOWN": "Mouse ↓"
+    "&MM_MOVE_UP": "Mouse ↑"
+    "&MM_MOVE_RIGHT": "Mouse →"
+    "&mkp LCLK": L Click
+    "&mkp RCLK": R Click
+    "&mkp MCLK": M Click

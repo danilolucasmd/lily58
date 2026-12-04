@@ -46,22 +46,13 @@ qmk flash -kb lily58 -km default
 - [zmk-nice-oled](https://github.com/mctechnology17/zmk-nice-oled)
 
 ## Layers
-### QMK
-#### Base (Default)
-<img width="857" height="310" alt="image" src="https://github.com/user-attachments/assets/ed76db4e-0ad6-4db0-bf57-080c5ad1c22c" />
+ZMK and QMK share the same layout. The diagram is generated from `config/lily58.keymap` (see `AGENTS.md`).
 
-#### Lower (Arrow keys & Symbols)
-<img width="858" height="309" alt="image" src="https://github.com/user-attachments/assets/f4f9e3f1-d87a-4a79-844e-e96ed505f349" />
+![Keymap](keymap.svg)
 
-#### Raise (Mouse)
-<img width="854" height="307" alt="image" src="https://github.com/user-attachments/assets/17bf9ac8-61f7-4b27-8846-27be37aa68cd" />
-
-### ZMK
-#### Base (Default)
-<img width="1060" height="437" alt="image" src="https://github.com/user-attachments/assets/60e41208-da63-4664-8f5e-10e586d5ab74" />
-
-#### Lower (Arrow keys & Symbols)
-<img width="1061" height="438" alt="image" src="https://github.com/user-attachments/assets/0a87061e-6e26-4f43-bf90-16b470e1a9de" />
-
-#### Raise (Mouse)
-<img width="1057" height="430" alt="image" src="https://github.com/user-attachments/assets/decd2d82-b504-4767-9bc7-ad3d4d7a5da9" />
+- **Lower:** hold the Backspace thumb or the right outer thumb.
+- **Raise:** hold the left outer thumb.
+- **Game:** toggle with Lower + G. The Alt/Space thumb becomes a plain Space for instant, holdable jumps.
+- **Mod-taps:** Ctrl/Esc and Alt/Space send the modifier instantly; a quick tap sends Esc or Space.
+- **Caps Word:** double tap Left Shift.
+- **Encoder (ZMK only):** volume.
