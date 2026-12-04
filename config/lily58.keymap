@@ -108,6 +108,18 @@
             bindings = <&kp LCTRL>, <&kp CAPS>;
         };
 
+        // Mod-taps that send the modifier instantly, so mod+mouse works before the tapping term ends.
+        MT_INSTANT: MT_INSTANT {
+            compatible = "zmk,behavior-hold-tap";
+            label = "MT_INSTANT";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "hold-preferred";
+            hold-while-undecided;
+        };
+
         TD_CAPS_ON_SECOND_TAP: TD_CAPS_ON_SECOND_TAP {
             compatible = "zmk,behavior-tap-dance";
             label = "TD_CAPS_ON_SECOND_TAP";
@@ -146,9 +158,9 @@
             bindings = <
 &kp GRAVE         &kp N1  &kp N2  &kp N3  &kp N4              &kp N5                                      &kp N6   &kp N7      &kp N8     &kp N9   &kp N0    &kp MINUS
 &kp TAB           &kp Q   &kp W   &kp E   &kp R               &kp T                                       &kp Y    &kp U       &kp I      &kp O    &kp P     &kp BACKSLASH
-&mt LCTRL ESCAPE  &kp A   &kp S   &kp D   &kp F               &kp G                                       &kp H    &kp J       &kp K      &kp L    &kp SEMI  &kp SQT
+&MT_INSTANT LCTRL ESCAPE &kp A   &kp S   &kp D   &kp F               &kp G                                       &kp H    &kp J       &kp K      &kp L    &kp SEMI  &kp SQT
 &HT_LSHFT_CAPS LSHFT 0 &kp Z   &kp X   &kp C   &kp V               &kp B               &kp LBKT           &kp RBKT   &kp N    &kp M       &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-                                  &mo 2   &kp LEFT_WIN        &mt LEFT_ALT SPACE  &lt 1 BACKSPACE    &kp SPACE  &kp RET  &kp DELETE  &mo 1
+                                  &mo 2   &kp LEFT_WIN        &MT_INSTANT LEFT_ALT SPACE &lt 1 BACKSPACE    &kp SPACE  &kp RET  &kp DELETE  &mo 1
             >;
         };
 
