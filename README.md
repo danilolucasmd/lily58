@@ -52,7 +52,7 @@ ZMK and QMK share the same layout. The diagram is generated from `config/lily58.
 
 - **Lower:** hold the Backspace thumb or the right outer thumb.
 - **Raise:** hold the left outer thumb.
-- **Game:** toggle with Lower + G. The Alt/Space thumb becomes a plain Space for instant, holdable jumps.
+- **Game:** toggle with Lower + G. The Alt/Space thumb becomes a plain Space for instant, holdable jumps, Super becomes Alt, and the Raise key becomes Super.
 - **Mod-taps:** Ctrl/Esc and Alt/Space send the modifier instantly; a quick tap sends Esc or Space.
 - **Caps Word:** double tap Left Shift.
 - **Encoder (ZMK only):** volume.

@@ -195,14 +195,14 @@
         };
 
         gaming_layer {
-            // Toggled with Lower + G. Alt/Space thumb becomes plain Space for instant, holdable jumps.
+            // Toggled with Lower + G. Alt/Space thumb becomes plain Space for instant, holdable jumps; Super becomes Alt and Raise becomes Super.
             display-name = "Game";
             bindings = <
 &trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                        &trans  &trans  &kp SPACE  &trans   &trans  &trans  &trans  &trans
+                        &kp LEFT_WIN  &kp LEFT_ALT  &kp SPACE  &trans   &trans  &trans  &trans  &trans
             >;
         };
     };
