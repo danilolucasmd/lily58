@@ -36,7 +36,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     * |------+------+------+------+------+------|       |    |       |------+------+------+------+------+------|
     * |Shift |  Z   |  X   |  C   |  V   |  B   |  [    |    |   ]   |  N   |  M   |  ,   |  .   |  /   |Shift |
     * `-----------------------------------------/       /     \      \-----------------------------------------'
-    *                   | MO2  |  GUI  | Alt/SPC | BSPC/L1 |  SPC  | Enter | Del  | MO1  |
+    *                   | MO2  |  GUI  |   Alt   | BSPC/L1 |  SPC  | Enter | Del  | MO1  |
     *                   |      |       |         |         |       |       |      |      |
     *                   `----------------------------'           '--------------------'
     */
@@ -45,7 +45,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TAB,         KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                      KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSLS,
         LCTL_T(KC_ESC), KC_A,    KC_S,    KC_D,    KC_F,    KC_G,                      KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
         KC_LSFT,        KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_LBRC, KC_RBRC, KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, KC_RSFT,
-                                MO(2), KC_LGUI, LALT_T(KC_SPC), LT(1,KC_BSPC), KC_SPC, KC_ENT, KC_DEL, MO(1)
+                                MO(2), KC_LGUI, KC_LALT, LT(1,KC_BSPC), KC_SPC, KC_ENT, KC_DEL, MO(1)
     ),
 
     /* LAYER1 (Nav / Media / Symbols)
@@ -92,7 +92,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, MS_BTN1, MS_BTN2, MS_BTN3, KC_TRNS
     ),
 
-    /* LAYER3 (Game): toggled with Lower + G; Alt/SPC becomes plain SPC for instant, holdable jumps; GUI becomes Alt and MO2 becomes GUI */
+    /* LAYER3 (Game): toggled with Lower + G; Alt becomes SPC; GUI becomes Alt and MO2 becomes GUI */
     [_GAME] = LAYOUT(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -102,23 +102,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     )
 };
 
-// Mirror ZMK's hold-while-undecided: the modifier is live from the first instant, tap still sends Esc/Space.
+// Mirror ZMK's hold-while-undecided: Ctrl is live from the first instant, tap still sends Esc.
 bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
-    uint8_t mod;
-    switch (keycode) {
-        case LCTL_T(KC_ESC):
-            mod = MOD_BIT(KC_LCTL);
-            break;
-        case LALT_T(KC_SPC):
-            mod = MOD_BIT(KC_LALT);
-            break;
-        default:
-            return true;
-    }
-    if (record->event.pressed) {
-        register_mods(mod);
-    } else {
-        unregister_mods(mod);
+    if (keycode == LCTL_T(KC_ESC)) {
+        if (record->event.pressed) {
+            register_mods(MOD_BIT(KC_LCTL));
+        } else {
+            unregister_mods(MOD_BIT(KC_LCTL));
+        }
     }
     return true;
 }
