@@ -106,7 +106,7 @@
             #binding-cells = <0>;
             wait-ms = <0>;
             tap-ms = <0>;
-            bindings = <&macro_tap &kp LSHFT>, <&macro_press &mo 2 &mo 4>, <&macro_pause_for_release>, <&macro_wait_time 5>, <&macro_release &mo 4 &mo 2>, <&macro_tap &kp LSHFT>;
+            bindings = <&macro_tap &kp LSHFT>, <&macro_press &mo 2 &mo 3>, <&macro_pause_for_release>, <&macro_wait_time 5>, <&macro_release &mo 3 &mo 2>, <&macro_tap &kp LSHFT>;
         };
 
         RAISE: RAISE {
@@ -184,7 +184,7 @@
             bindings = <
 &trans  &trans  &trans  &trans         &trans  &trans                    &trans          &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp LEFT_BRACE   &kp RIGHT_BRACE  &kp EQUAL
 &trans  &trans  &trans  &trans         &trans  &trans                    &trans          &kp PAGE_UP       &trans             &trans           &trans           &kp PLUS
-&trans  &trans  &trans  &kp PAGE_DOWN  &trans  &tog 3                    &kp LEFT_ARROW  &kp DOWN_ARROW    &kp UP_ARROW       &kp RIGHT_ARROW  &trans           &trans
+&trans  &trans  &trans  &kp PAGE_DOWN  &trans  &tog 4                    &kp LEFT_ARROW  &kp DOWN_ARROW    &kp UP_ARROW       &kp RIGHT_ARROW  &trans           &trans
 &trans  &trans  &trans  &trans         &trans  &trans  &trans    &trans  &kp C_PLAY_PAUSE  &kp K_MUTE        &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &trans           &trans
                         &trans         &trans  &trans  &trans    &trans  &trans          &trans            &trans
             >;
@@ -205,23 +205,11 @@
 &kp F1      &kp F2            &kp F3             &kp F4                &kp F5        &kp F6                                 &kp F7          &kp F8          &kp F9        &kp F10          &kp F11 &kp F12
 &trans      &trans            &trans             &trans                &trans        &trans                                 &trans          &kp PAGE_UP     &trans        &trans           &trans  &trans
 &trans      &trans            &trans             &kp PAGE_DOWN         &trans        &trans                                 &MM_MOVE_LEFT   &MM_MOVE_DOWN   &MM_MOVE_UP   &MM_MOVE_RIGHT   &trans  &trans
-&mo 4       &trans            &trans             &trans                &trans        &trans        &trans        &trans     &trans          &trans          &trans        &trans           &trans  &trans
+&mo 3       &trans            &trans             &trans                &trans        &trans        &trans        &trans     &trans          &trans          &trans        &trans           &trans  &trans
                                         &trans          &trans        &trans        &trans        &mkp LCLK  &mkp RCLK       &mkp MCLK       &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
-        };
-
-        gaming_layer {
-            // Toggled with Lower + G. Alt thumb becomes Space; Super becomes Alt and Raise becomes Super.
-            display-name = "Game";
-            bindings = <
-&trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans
-                        &kp LEFT_WIN  &kp LEFT_ALT  &kp SPACE  &trans   &trans  &trans  &trans  &trans
-            >;
         };
 
         scroll_layer {
@@ -235,6 +223,18 @@
 &trans  &trans  &trans  &trans  &trans  &trans                      &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans          &trans          &trans        &trans           &trans  &trans
                         &trans  &trans  &trans  &trans      &trans  &trans          &trans          &trans
+            >;
+        };
+
+        gaming_layer {
+            // Toggled with Lower + G. Alt thumb becomes Space; Super becomes Alt and Raise becomes Super.
+            display-name = "Game";
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                        &kp LEFT_WIN  &kp LEFT_ALT  &kp SPACE  &trans   &trans  &trans  &trans  &trans
             >;
         };
     };
