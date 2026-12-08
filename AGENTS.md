@@ -32,4 +32,10 @@ Q=~/Code/qmk_firmware; T=$Q/keyboards/lily58/keymaps/zz_tmp
 cp -r qmk/keymaps/default "$T" && (cd "$Q" && qmk compile -kb lily58 -km zz_tmp); rm -rf "$T" "$Q"/lily58_rev1_zz_tmp.hex
 ```
 
-ZMK builds in GitHub Actions on push; there is no local ZMK toolchain.
+## Verifying ZMK
+
+Build both halves locally in Docker and make sure both succeed. Never flash; that needs the user at the board.
+
+```bash
+./zmk/zmk.sh build
+```

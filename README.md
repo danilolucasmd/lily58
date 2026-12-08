@@ -19,12 +19,23 @@ qmk compile -kb lily58 -km default
 qmk flash -kb lily58 -km default
 ```
 #### ZMK
-- Download the firmware [here](https://github.com/danilolucasmd/lily58/actions).
-- Connect the left haft of the keyboard to the computer via the usb-c port.
-- Press the rest button twice.
-- Copy the the `left` haft of the firmware to the `nicenano` drive.
-- Disconnect the usb-c, and repeat for the right haft.
-- (Optional) If you want to clear all bt profiles and start fresh. Copy over the `reset` firmware to both halves of the keyboard. Repeat the steps above.
+Builds locally in ZMK's Docker image (`zmkfirmware/zmk-build-arm`), so Docker is the only requirement. The ZMK checkout and build output are cached in `~/.cache/zmk-lily58`.
+- Build and flash both halves, left first. The script tells you when to double-tap reset on each half and copies the firmware once the `NICENANO` drive appears.
+```bash
+./zmk/zmk.sh flash
+```
+- Flash a single half.
+```bash
+./zmk/zmk.sh flash left
+```
+- Build without flashing.
+```bash
+./zmk/zmk.sh build
+```
+- (Optional) To clear all bt profiles and start fresh, flash the `reset` firmware to both halves, then flash the normal firmware again.
+```bash
+./zmk/zmk.sh flash reset
+```
 
 ## Hardware
 - Wired version (QMK)
