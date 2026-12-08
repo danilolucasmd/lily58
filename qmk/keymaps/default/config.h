@@ -29,10 +29,6 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SPLIT_WATCHDOG_ENABLE
 #define SPLIT_WATCHDOG_TIMEOUT 3000
 
-// Oled config
-#define SPLIT_WPM_ENABLE
-#define WPM_SAMPLE_SECONDS 1
-
 // Mouse keys: 1-unit base step so Ctrl-held precision mode can crawl a pixel at
 // a time; MAX_SPEED keeps the normal cruising speed at the previous 80/interval.
 #define MOUSEKEY_MOVE_DELTA 1

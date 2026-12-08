@@ -49,9 +49,12 @@ parse_config:
     LCTRL: Ctrl
     LEFT_ALT: Alt
   raw_binding_map:
+    "&RAISE": {t: Raise, s: "⇧ Scroll"}
     "&HT_LSHFT_CAPS LSHFT 0": {t: Shift, s: "2× CapsW"}
-    "&msc SCRL_UP": "Scroll ↑"
+    "&msc SCRL_LEFT": "Scroll ←"
     "&msc SCRL_DOWN": "Scroll ↓"
+    "&msc SCRL_UP": "Scroll ↑"
+    "&msc SCRL_RIGHT": "Scroll →"
     "&MM_MOVE_LEFT": "Mouse ←"
     "&MM_MOVE_DOWN": "Mouse ↓"
     "&MM_MOVE_UP": "Mouse ↑"

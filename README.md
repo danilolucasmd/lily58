@@ -40,7 +40,6 @@ Builds locally in ZMK's Docker image (`zmkfirmware/zmk-build-arm`), so Docker is
 ## Hardware
 - Wired version (QMK)
   - ProMicro atmega32u4 (Arduino)
-  - OLED ssd1306
 - Wireless version (ZMK)
   - ProMicro nrf52840 (nice!nano clone)
   - LI-ion battery 301230 (110mah)
@@ -63,6 +62,7 @@ ZMK and QMK share the same layout. The diagram is generated from `config/lily58.
 
 - **Lower:** hold the Backspace thumb or the right outer thumb.
 - **Raise:** hold the left outer thumb.
+- **Scroll:** hold Raise and Left Shift, in either order; H/J/K/L scroll left/down/up/right.
 - **Game:** toggle with Lower + G. The Alt thumb becomes Space, Super becomes Alt, and the Raise key becomes Super.
 - **Ctrl/Esc:** sends Ctrl instantly; a quick tap sends Esc.
 - **Caps Word:** double tap Left Shift.
