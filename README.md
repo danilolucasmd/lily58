@@ -60,10 +60,10 @@ ZMK and QMK share the same layout. The diagram is generated from `config/lily58.
 
 ![Keymap](keymap.svg)
 
-- **Lower:** hold the Backspace thumb or the right outer thumb.
-- **Raise:** hold the left outer thumb.
-- **Scroll:** hold Raise and Left Shift, in either order; H/J/K/L scroll left/down/up/right.
-- **Game:** toggle with Lower + G. The Alt thumb becomes Space, Super becomes Alt, and the Raise key becomes Super.
+- **Arrows:** hold the Backspace thumb or the right outer thumb.
+- **Mouse:** hold the left outer thumb.
+- **Scroll:** hold Mouse and Left Shift, in either order; H/J/K/L scroll left/down/up/right.
+- **Game:** toggle with Arrows + G. The Alt thumb becomes Space, Super becomes Alt, and the Mouse key becomes Super.
 - **Ctrl/Esc:** sends Ctrl instantly; a quick tap sends Esc.
 - **Caps Word:** double tap Left Shift.
 - **Encoder (ZMK only):** volume.

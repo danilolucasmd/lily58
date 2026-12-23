@@ -2,8 +2,8 @@
 
 enum layer_number {
     _BASE = 0,
-    _LOWER,
-    _RAISE,
+    _ARROWS,
+    _MOUSE,
     _SCROLL,
     _GAME,
 };
@@ -31,7 +31,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                 MO(2), KC_LGUI, KC_LALT, LT(1,KC_BSPC), KC_SPC, KC_ENT, KC_DEL, MO(1)
     ),
 
-    /* LAYER1 (Nav / Media / Symbols)
+    /* LAYER1 (Arrows / Media / Symbols)
     * ,-----------------------------------------.                    ,-----------------------------------------.
     * | TRNS |      |      |      |      |      |                    | TRNS |  [   |  ]   |  {   |  }   |  =   |
     * |------+------+------+------+------+------|                    |------+------+------+------+------+------|
@@ -45,7 +45,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     *                   |      |      |      |         |       |      |      |      |
     *                   `----------------------------'           '--------------------'
     */
-    [_LOWER] = LAYOUT(
+    [_ARROWS] = LAYOUT(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, KC_EQL,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_PGUP, KC_TRNS, KC_TRNS, KC_TRNS, KC_PLUS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_PGDN, KC_TRNS, TG(_GAME),                 KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS, KC_TRNS,
@@ -68,7 +68,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     *                   `----------------------------'           '--------------------'
     * Left Shift holds the Scroll layer; Ctrl + Left/Down/Up/Right moves slowly.
     */
-    [_RAISE] = LAYOUT(
+    [_MOUSE] = LAYOUT(
         KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,                     KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, KC_TRNS, KC_TRNS,
@@ -76,7 +76,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, MS_BTN1, MS_BTN2, MS_BTN3, KC_TRNS
     ),
 
-    /* LAYER3 (Scroll): held with Raise + Left Shift in either order; H/J/K/L scroll left/down/up/right */
+    /* LAYER3 (Scroll): held with Mouse + Left Shift in either order; H/J/K/L scroll left/down/up/right */
     [_SCROLL] = LAYOUT(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -85,7 +85,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
     ),
 
-    /* LAYER4 (Game): toggled with Lower + G; Alt becomes SPC; GUI becomes Alt and MO2 becomes GUI */
+    /* LAYER4 (Game): toggled with Arrows + G; Alt becomes SPC; GUI becomes Alt and MO2 becomes GUI */
     [_GAME] = LAYOUT(
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,                   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
@@ -107,13 +107,13 @@ bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
     return true;
 }
 
-// Left Shift then Raise also opens Scroll, hiding Shift from the host so the wheel isn't read as Shift+wheel.
+// Left Shift then Mouse also opens Scroll, hiding Shift from the host so the wheel isn't read as Shift+wheel.
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     static bool scrolling, restore_shift;
 
     if (keycode == KC_LSFT && !record->event.pressed) {
         restore_shift = false;
-    } else if (keycode == MO(_RAISE)) {
+    } else if (keycode == MO(_MOUSE)) {
         if (record->event.pressed && (get_mods() & MOD_BIT(KC_LSFT))) {
             del_mods(MOD_BIT(KC_LSFT));
             send_keyboard_report();
@@ -172,10 +172,110 @@ bool caps_word_press_user(uint16_t keycode) {
 
 void housekeeping_task_user(void) {
     static bool precision = false;
-    bool        wanted    = layer_state_is(_RAISE) && (get_mods() & MOD_MASK_CTRL);
+    bool        wanted    = layer_state_is(_MOUSE) && (get_mods() & MOD_MASK_CTRL);
 
     if (wanted != precision) {
         precision    = wanted;
         mk_max_speed = wanted ? MOUSEKEY_PRECISION_SPEED : MOUSEKEY_MAX_SPEED;
     }
 }
+
+#ifdef OLED_ENABLE
+oled_rotation_t oled_init_user(oled_rotation_t rotation) {
+    return OLED_ROTATION_270;
+}
+
+enum mod_icon { ICON_GUI, ICON_ALT, ICON_CTL, ICON_SFT };
+
+static const char PROGMEM box_outline[32] = {
+    0xFC, 0x02, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x02, 0xFC, 0x00,
+    0x1F, 0x20, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x40, 0x20, 0x1F, 0x00
+};
+static const char PROGMEM box_fill[32] = {
+    0xFC, 0xFE, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFE, 0xFC, 0x00,
+    0x1F, 0x3F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x7F, 0x3F, 0x1F, 0x00
+};
+static const char PROGMEM mod_glyphs[][32] = {
+    [ICON_GUI] = {
+        0x00, 0x00, 0x00, 0x30, 0x48, 0x48, 0xF0, 0x40, 0xF0, 0x48, 0x48, 0x30, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x06, 0x09, 0x09, 0x07, 0x01, 0x07, 0x09, 0x09, 0x06, 0x00, 0x00, 0x00, 0x00
+    },
+    [ICON_ALT] = {
+        0x00, 0x00, 0x00, 0x20, 0x20, 0x20, 0x40, 0x80, 0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x02, 0x02, 0x00, 0x00, 0x00, 0x00
+    },
+    [ICON_CTL] = {
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x80, 0x40, 0x20, 0x40, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x02, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x02, 0x00, 0x00, 0x00, 0x00
+    },
+    [ICON_SFT] = {
+        0x00, 0x00, 0x00, 0x80, 0xC0, 0xA0, 0x10, 0x08, 0x10, 0xA0, 0xC0, 0x80, 0x00, 0x00, 0x00, 0x00,
+        0x00, 0x00, 0x00, 0x00, 0x00, 0x0F, 0x08, 0x08, 0x08, 0x0F, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
+    },
+};
+
+// Each icon is 16x16 in a 32px wide buffer: two pages of 16 bytes, and a held mod is drawn inverted.
+static void render_mod_icon(enum mod_icon icon, bool held, uint8_t x, uint8_t page) {
+    for (uint8_t i = 0; i < 32; i++) {
+        uint8_t glyph = pgm_read_byte(&mod_glyphs[icon][i]);
+        uint8_t byte  = held ? pgm_read_byte(&box_fill[i]) & ~glyph : pgm_read_byte(&box_outline[i]) | glyph;
+        oled_write_raw_byte(byte, (page + i / 16) * 32 + x + i % 16);
+    }
+}
+
+static const char PROGMEM letters[26][5] = {
+    ['A' - 'A'] = { 0x7C, 0x12, 0x11, 0x12, 0x7C },
+    ['B' - 'A'] = { 0x7F, 0x49, 0x49, 0x49, 0x36 },
+    ['C' - 'A'] = { 0x3E, 0x41, 0x41, 0x41, 0x22 },
+    ['E' - 'A'] = { 0x7F, 0x49, 0x49, 0x49, 0x41 },
+    ['G' - 'A'] = { 0x3E, 0x41, 0x41, 0x51, 0x73 },
+    ['L' - 'A'] = { 0x7F, 0x40, 0x40, 0x40, 0x40 },
+    ['M' - 'A'] = { 0x7F, 0x02, 0x1C, 0x02, 0x7F },
+    ['O' - 'A'] = { 0x3E, 0x41, 0x41, 0x41, 0x3E },
+    ['R' - 'A'] = { 0x7F, 0x09, 0x19, 0x29, 0x46 },
+    ['S' - 'A'] = { 0x26, 0x49, 0x49, 0x49, 0x32 },
+    ['U' - 'A'] = { 0x3F, 0x40, 0x40, 0x40, 0x3F },
+    ['W' - 'A'] = { 0x3F, 0x40, 0x38, 0x40, 0x3F },
+};
+
+// The OLED font only aligns to 6px cells, so words are drawn by pixel to center them on the 32px width.
+static void render_word_centered(const char *word, uint8_t page) {
+    uint8_t len   = strlen(word);
+    uint8_t start = (32 - (len * 6 - 1)) / 2;
+    for (uint8_t x = 0; x < 32; x++) {
+        uint8_t col  = x - start;
+        uint8_t byte = 0;
+        if (x >= start && col < len * 6 && col % 6 < 5) {
+            byte = pgm_read_byte(&letters[word[col / 6] - 'A'][col % 6]);
+        }
+        oled_write_raw_byte(byte, page * 32 + x);
+    }
+}
+
+static void render_status(void) {
+    uint8_t mods = get_mods();
+    bool    caps = is_caps_word_on() || host_keyboard_led_state().caps_lock;
+    render_mod_icon(ICON_GUI, mods & MOD_MASK_GUI, 0, 10);
+    render_mod_icon(ICON_ALT, mods & MOD_MASK_ALT, 16, 10);
+    render_mod_icon(ICON_CTL, mods & MOD_MASK_CTRL, 0, 12);
+    render_mod_icon(ICON_SFT, (mods & MOD_MASK_SHIFT) || caps, 16, 12);
+
+    const char *layer;
+    switch (get_highest_layer(layer_state & ~((layer_state_t)1 << _GAME))) {
+        case _ARROWS: layer = "ARROW"; break;
+        case _MOUSE:  layer = "MOUSE"; break;
+        case _SCROLL: layer = "SCRL"; break;
+        default:      layer = layer_state_is(_GAME) ? "GAME" : "BASE"; break;
+    }
+    render_word_centered(layer, 15);
+}
+
+bool oled_task_user(void) {
+    if (is_keyboard_master()) {
+        render_status();
+    } else {
+        oled_off();
+    }
+    return false;
+}
+#endif
