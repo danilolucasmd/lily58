@@ -44,5 +44,8 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 // Unused one-shot support removed so the firmware fits in flash with the game layer.
 #define NO_ACTION_ONESHOT
 
+// Keeps the right OLED awake while typing on the left half.
+#define SPLIT_ACTIVITY_ENABLE
+
 // Caps Word
 #define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
