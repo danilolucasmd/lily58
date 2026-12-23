@@ -23,6 +23,16 @@ Then check the result:
 - If a layer was added, removed, or renamed, or its activation key moved, update the notes under "Layers" in `README.md`.
 - Update the ASCII layout comments above each layer in both keymap files so they match the bindings.
 
+## Every QMK OLED change updates its image
+
+`oled.svg` shows the QMK OLED screens in the README. It is rendered by compiling `qmk/keymaps/default/oled.c` on the host against the stubs in `oled/`, so never edit it by hand. After any change to `oled.c`, or to what it reads (layers, mods), regenerate it from the repo root and look at the result:
+
+```bash
+./oled/render.sh
+```
+
+If `oled.c` starts calling a QMK function the stub lacks, add it to `oled/qmk_stub.h` and `oled/preview.c`. If a new screen state is worth showing, add it to `scenarios` in `oled/preview.c`.
+
 ## Verifying QMK
 
 QMK must still compile and fit in flash (the ATmega32u4 has little room left). Compile a temporary copy and delete it afterwards, so the user's own `qmk_firmware` keymap stays untouched:

@@ -52,7 +52,13 @@ Builds locally in ZMK's Docker image (`zmkfirmware/zmk-build-arm`), so Docker is
 
 (You need **two** of each component above, one for each haft of the keyboard)
 
-## Animations
+## Displays
+#### QMK
+The left OLED shows the mode (NORM or GAME), a WPM graph, the held modifiers (Shift also lights up with Caps Word), and the layer. The right OLED shows uptime as a clock. The image is rendered from `qmk/keymaps/default/oled.c` (see `AGENTS.md`).
+
+![QMK OLEDs](oled.svg)
+
+#### ZMK
 - [zmk-nice-oled](https://github.com/mctechnology17/zmk-nice-oled)
 
 ## Layers
