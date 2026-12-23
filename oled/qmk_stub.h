@@ -9,6 +9,8 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
+#define OLED_TIMEOUT 60000
+
 #define MOD_MASK_CTRL 0x11
 #define MOD_MASK_SHIFT 0x22
 #define MOD_MASK_ALT 0x44
@@ -32,5 +34,7 @@ bool     is_keyboard_master(void);
 uint32_t timer_read32(void);
 uint32_t timer_elapsed32(uint32_t last);
 uint32_t sync_timer_read32(void);
+uint32_t last_input_activity_elapsed(void);
+bool     oled_off(void);
 void     oled_write_raw_byte(uint8_t data, uint16_t index);
 void     oled_write_pixel(uint8_t x, uint8_t y, bool on);

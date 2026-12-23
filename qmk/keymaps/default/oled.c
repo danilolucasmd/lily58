@@ -196,6 +196,13 @@ static void render_uptime(void) {
 }
 
 bool oled_task_user(void) {
+    // Any redraw turns the OLED back on, so the ticking clock would keep it awake forever.
+    // The right half's synced timer can trail the left's activity stamp, wrapping idle to a huge value.
+    uint32_t idle = last_input_activity_elapsed();
+    if (idle > OLED_TIMEOUT && idle < UINT32_MAX / 2) {
+        oled_off();
+        return false;
+    }
     if (is_keyboard_master()) {
         render_status();
     } else {

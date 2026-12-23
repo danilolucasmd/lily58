@@ -26,6 +26,8 @@ bool     is_keyboard_master(void) { return master; }
 uint32_t timer_read32(void) { return now; }
 uint32_t timer_elapsed32(uint32_t last) { return now - last; }
 uint32_t sync_timer_read32(void) { return now; }
+uint32_t last_input_activity_elapsed(void) { return 0; }
+bool     oled_off(void) { return false; }
 
 uint8_t get_highest_layer(layer_state_t state) {
     for (int8_t i = 31; i > 0; i--) {
