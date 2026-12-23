@@ -29,11 +29,17 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define SPLIT_WATCHDOG_ENABLE
 #define SPLIT_WATCHDOG_TIMEOUT 3000
 
-// Mouse keys: 1-unit base step so Ctrl-held precision mode can crawl a pixel at
-// a time; MAX_SPEED keeps the normal cruising speed at the previous 80/interval.
+// Mouse keys match ZMK's &mmv: a linear ramp over 300 ms to 3000 px/s, reported every 16 ms.
+#define MOUSEKEY_INTERVAL 16
 #define MOUSEKEY_MOVE_DELTA 1
-#define MOUSEKEY_MAX_SPEED 80
-#define MOUSEKEY_TIME_TO_MAX 30
+#define MOUSEKEY_MAX_SPEED 48
+#define MOUSEKEY_TIME_TO_MAX 19
+
+// Scroll matches ZMK's &msc: a steady 20 wheel steps per second with no ramp.
+#define MOUSEKEY_WHEEL_DELAY 50
+#define MOUSEKEY_WHEEL_INTERVAL 50
+#define MOUSEKEY_WHEEL_MAX_SPEED 1
+#define MOUSEKEY_WHEEL_TIME_TO_MAX 1
 
 // TAP setup
 #define TAPPING_TERM 200

@@ -159,9 +159,8 @@ bool caps_word_press_user(uint16_t keycode) {
     }
 }
 
-// Precision mouse: while the mouse layer is active, holding Ctrl caps the cursor
-// speed here instead of letting it accelerate up to MOUSEKEY_MAX_SPEED.
-#define MOUSEKEY_PRECISION_SPEED 12
+// Ctrl on the mouse layer caps the cursor at ZMK's precision speed (600 px/s, 10 px per 16 ms report).
+#define MOUSEKEY_PRECISION_SPEED 10
 
 void housekeeping_task_user(void) {
     static bool precision = false;
