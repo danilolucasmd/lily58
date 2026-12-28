@@ -21,13 +21,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #pragma once
 
 // Select hand configuration
-#define SPLIT_USB_DETECT
 #define MASTER_LEFT
-
-// Split ajust
-#define SPLIT_USB_TIMEOUT 2000
-#define SPLIT_WATCHDOG_ENABLE
-#define SPLIT_WATCHDOG_TIMEOUT 3000
 
 // Mouse keys match ZMK's &mmv: a linear ramp over 300 ms to 3000 px/s, reported every 16 ms.
 #define MOUSEKEY_INTERVAL 16
